@@ -18,6 +18,14 @@ import leaderboardRoutes from './routes/leaderboard.js'
 import revisionRoutes from './routes/revisions.js'
 import communityRoutes from './routes/community.js'
 import certificateRoutes from './routes/certificates.js'
+// StudySprint Merged Routes
+import quizRoutes from './routes/quiz.js'
+import studyPlanRoutes from './routes/studyPlan.js'
+import bossRoutes from './routes/boss.js'
+import mistakesRoutes from './routes/mistakes.js'
+import interviewRoutes from './routes/interview.js'
+import analyticsRoutes from './routes/analytics.js'
+import flashcardRoutes from './routes/flashcards.js'
 
 const app = express()
 const isDev = process.env.NODE_ENV !== 'production'
@@ -68,5 +76,14 @@ app.use('/api/leaderboard', leaderboardRoutes)
 app.use('/api/revisions', revisionRoutes)
 app.use('/api/community', communityRoutes)
 app.use('/api/certificates', certificateRoutes)
+
+// StudySprint Merged Routes
+app.use('/api/quiz', quizRoutes)
+app.use('/api/study-plan', studyPlanRoutes)
+app.use('/api/boss', bossRoutes)
+app.use('/api/mistakes', mistakesRoutes)
+app.use('/api/interview', interviewRoutes)
+app.use('/api/analytics', analyticsRoutes)
+app.use('/api/flashcards', flashcardRoutes)
 
 export default app

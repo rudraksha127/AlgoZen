@@ -130,10 +130,10 @@ const SCHEMAS = {
     ...(props.image ? { image: props.image } : {}),
   }),
 
-  FAQPage: (faqs) => ({
+  FAQPage: (props) => ({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: (faqs || []).map((faq) => ({
+    mainEntity: (props.faqs || []).map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {

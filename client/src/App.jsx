@@ -27,6 +27,13 @@ import CommunityModerationPage from './pages/CommunityModerationPage'
 import CommunityActivityPage from './pages/CommunityActivityPage'
 import CertificatesPage from './pages/CertificatesPage'
 import CertificateSharePage from './pages/CertificateSharePage'
+// StudySprint Merged Pages
+import QuizPage from './pages/QuizPage'
+import StudyPlanPage from './pages/StudyPlanPage'
+import BossBattlePage from './pages/BossBattlePage'
+import MistakeVaultPage from './pages/MistakeVaultPage'
+import InterviewPrepPage from './pages/InterviewPrepPage'
+import FocusRoomPage from './pages/FocusRoomPage'
 
 function ReducedMotionSync() {
   const reducedMotion = useSettingsStore((s) => s.reducedMotion)
@@ -78,6 +85,15 @@ export default function App() {
           <Route path="/community/moderation" element={<CommunityModerationPage />} />
           <Route path="/community/activity" element={<CommunityActivityPage />} />
           <Route path="/certificates" element={<CertificatesPage />} />
+          
+          {/* Merged StudySprint Features */}
+          <Route path="/quiz" element={<QuizPage />} />
+          <Route path="/study-plan" element={<StudyPlanPage />} />
+          <Route path="/boss-battle" element={<BossBattlePage />} />
+          <Route path="/mistakes" element={<MistakeVaultPage />} />
+          <Route path="/interview" element={<InterviewPrepPage />} />
+          <Route path="/focus" element={<FocusRoomPage />} />
+          
           <Route path="/contests" element={<ContestsPage />} />
           <Route path="/contests/:contestId" element={<ContestLivePage />} />
           <Route path="/battle" element={<BattlePage />} />

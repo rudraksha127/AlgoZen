@@ -1,8 +1,7 @@
 import { useState, useEffect } from 'react'
-import { usePathname, useRouter } from 'next/navigation'
-import Link from 'next/link'
+import { useLocation, useNavigate, Link } from 'react-router-dom'
 import { io } from 'socket.io-client'
-import { useAuth, UserButton } from '@clerk/nextjs'
+import { useAuth, UserButton } from '@clerk/clerk-react'
 import { AnimatePresence, motion } from 'framer-motion'
 import {
   LayoutDashboard,
@@ -21,6 +20,12 @@ import {
   ShieldCheck,
   Brain,
   Settings,
+  Target,
+  BookOpen,
+  Skull,
+  BookX,
+  Mic,
+  Timer,
 } from 'lucide-react'
 import useUserStore from '@/stores/useUserStore'
 import { setAuthInterceptor, setDevAuthInterceptor } from '@/lib/api'
@@ -38,6 +43,12 @@ const isDevMode = !CLERK_KEY || CLERK_KEY === 'pk_test_xxxx' || CLERK_KEY === 'p
 const NAV_LINKS = [
   { to: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { to: '/problems',  label: 'Problems',  icon: Code2 },
+  { to: '/quiz',      label: 'Sprint Quiz', icon: Target },
+  { to: '/study-plan',label: 'Study Plan', icon: BookOpen },
+  { to: '/boss-battle',label: 'Boss Battle', icon: Skull },
+  { to: '/mistakes',  label: 'Mistake Vault', icon: BookX },
+  { to: '/interview', label: 'Interview Prep', icon: Mic },
+  { to: '/focus',     label: 'Focus Room', icon: Timer },
   { to: '/community', label: 'Community', icon: Users },
   { to: '/community/activity', label: 'Activity', icon: Activity },
   { to: '/ai-chat',   label: 'AI Mentor', icon: Brain },
@@ -50,12 +61,13 @@ const NAV_LINKS = [
 ]
 
 function NavItem({ to, label, Icon, onClick }) {
-  const pathname = usePathname()
+  const location = useLocation()
+  const pathname = location.pathname
   const isActive = pathname.startsWith(to)
 
   return (
     <Link
-      href={to}
+      to={to}
       onClick={onClick}
       className={clsx(
         'flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all text-sm font-medium',
@@ -174,8 +186,9 @@ export default function AppLayout({ children }) {
   const [authReady, setAuthReady] = useState(false)
   const [toast, setToast] = useState(null)
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
-  const router = useRouter()
-  const pathname = usePathname()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const pathname = location.pathname
 
   const showToast = (message) => {
     const id = Date.now()
@@ -195,7 +208,7 @@ export default function AppLayout({ children }) {
       const devToken = localStorage.getItem('algozen_dev_token')
       if (!devToken) {
         // Redirect to sign-in for dev login
-        router.push('/sign-in')
+        navigate('/sign-in')
         return
       }
       setDevAuthInterceptor()
@@ -387,7 +400,7 @@ export default function AppLayout({ children }) {
             {/* Settings gear */}
             <Tooltip label="Settings">
               <Link
-                href="/settings"
+                to="/settings"
                 className="rounded-full p-2 text-slate-400 hover:text-white hover:bg-dark-700 transition-colors"
                 aria-label="Settings"
               >
@@ -462,8 +475,9 @@ function ClerkAppLayout({ mobileOpen, setMobileOpen, children }) {
   }, [userState.user, userState.loading])
 
   // Global keyboard shortcuts
-  const router = useRouter()
-  const pathname = usePathname()
+  const navigate = useNavigate()
+  const location = useLocation()
+  const pathname = location.pathname
   const [toast, setToast] = useState(null)
   const [shortcutsOpen, setShortcutsOpen] = useState(false)
 
@@ -502,12 +516,12 @@ function ClerkAppLayout({ mobileOpen, setMobileOpen, children }) {
         e.preventDefault()
         const mod = e.metaKey ? '⌘' : 'Ctrl'
         showToast(`Opening settings (${mod},)`)
-        router.push('/settings')
+        navigate('/settings')
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [router])
+  }, [navigate, setNotificationCenterOpen])
 
   return (
     <div className="flex h-screen bg-dark-900 overflow-hidden">
@@ -577,7 +591,7 @@ function ClerkAppLayout({ mobileOpen, setMobileOpen, children }) {
             {/* Settings gear */}
             <Tooltip label="Settings">
               <Link
-                href="/settings"
+                to="/settings"
                 className="rounded-full p-2 text-slate-400 hover:text-white hover:bg-dark-700 transition-colors"
                 aria-label="Settings"
               >

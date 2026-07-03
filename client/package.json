@@ -13,6 +13,7 @@
     "prepare": "husky"
   },
   "dependencies": {
+    "@clerk/clerk-react": "^5.61.8",
     "@clerk/nextjs": "^6.12.0",
     "@gsap/react": "^2.1.2",
     "@monaco-editor/react": "^4.7.0",

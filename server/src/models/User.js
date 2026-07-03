@@ -47,6 +47,14 @@ const userSchema = new mongoose.Schema({
   classroomId: { type: mongoose.Schema.Types.ObjectId, ref: 'Classroom',
                  default: null },
 
+  // ─── StudySprint Prep Settings ───────────────────────
+  studyPreferences: {
+    exam: { type: String, default: 'GATE-CS' },
+    subjects: [{ type: String }],
+    hours_per_day: { type: Number, default: 2 },
+  },
+  onboardingCompleted: { type: Boolean, default: false },
+
 }, { timestamps: true })
 
 // XP → Level calculation

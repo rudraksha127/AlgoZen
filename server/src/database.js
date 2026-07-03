@@ -9,6 +9,22 @@
  */
 
 import mongoose from 'mongoose'
+import Question from './models/Question.js'
+
+// Import all question banks for auto-seeding
+import { dsaQuestions } from '../../client/src/data/questions/engineering/dsa.js'
+import { osQuestions } from '../../client/src/data/questions/engineering/operating-systems.js'
+import { dbmsQuestions } from '../../client/src/data/questions/engineering/dbms.js'
+import { cnQuestions } from '../../client/src/data/questions/engineering/computer-networks.js'
+import { oopsQuestions } from '../../client/src/data/questions/engineering/oops.js'
+
+const allQuestions = [
+  ...dsaQuestions,
+  ...osQuestions,
+  ...dbmsQuestions,
+  ...cnQuestions,
+  ...oopsQuestions
+]
 
 const MONGODB_URI = process.env.MONGODB_URI
 
@@ -32,6 +48,14 @@ export const connectDB = async () => {
       const uri = mongod.getUri()
       await mongoose.connect(uri)
       console.log(`🍃 In-memory MongoDB started at ${uri}`)
+
+      // Auto-seed if empty
+      const qCount = await Question.countDocuments()
+      if (qCount === 0) {
+        console.log(`Seeding ${allQuestions.length} questions into in-memory DB...`)
+        await Question.insertMany(allQuestions)
+        console.log('Seed complete!')
+      }
     }
 
     // ─── Event Handlers ──────────────────────────────────────

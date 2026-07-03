@@ -133,6 +133,27 @@ if (shouldListen) {
         await seed(false, false)
       }
 
+      // Auto-seed Questions if empty
+      const { default: Question } = await import('./models/Question.js')
+      const qCount = await Question.countDocuments()
+      if (qCount === 0) {
+        console.log('🌱 Question bank empty — auto-seeding questions...')
+        const { dsaQuestions } = await import('../../client/src/data/questions/engineering/dsa.js')
+        const { osQuestions } = await import('../../client/src/data/questions/engineering/operating-systems.js')
+        const { dbmsQuestions } = await import('../../client/src/data/questions/engineering/dbms.js')
+        const { cnQuestions } = await import('../../client/src/data/questions/engineering/computer-networks.js')
+        const { oopsQuestions } = await import('../../client/src/data/questions/engineering/oops.js')
+        const allQuestions = [
+          ...dsaQuestions,
+          ...osQuestions,
+          ...dbmsQuestions,
+          ...cnQuestions,
+          ...oopsQuestions
+        ]
+        await Question.insertMany(allQuestions)
+        console.log(`✅ Seeded ${allQuestions.length} multiple-choice questions!`)
+      }
+
       server.listen(PORT, () => {
         console.log(`🚀 AlgoZen server running on port ${PORT}`)
         console.log(`🌐 Client URL: ${process.env.CLIENT_URL || 'http://localhost:5173'}`)
