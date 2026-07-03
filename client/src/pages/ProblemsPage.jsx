@@ -1,6 +1,6 @@
 "use client";
 import { useState, useEffect } from 'react'
-import Link from 'next/link'
+import { Link } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { SlidersHorizontal, Check, Lock } from 'lucide-react'
 import clsx from 'clsx'
@@ -101,7 +101,7 @@ function ProblemCard({ problem, isSolved, isLocked }) {
       {/* Top row */}
       <div className="flex items-start justify-between gap-2 mb-2">
         <Link
-          href={`/problems/${problem.slug}/solve`}
+          to={`/problems/${problem.slug}/solve`}
           className="text-sm font-semibold text-white hover:text-primary-400 transition-colors leading-snug"
         >
           {problem.title}
@@ -256,7 +256,7 @@ export default function ProblemsPage() {
                   </div>
                 </div>
                 <Link
-                  href={`/problems/${potd.slug}/solve`}
+                  to={`/problems/${potd.slug}/solve`}
                   className="shrink-0 inline-flex items-center gap-1 px-5 py-2.5 rounded-xl bg-gradient-to-r from-primary-600 to-accent-500 text-white text-sm font-semibold hover:opacity-90 transition-opacity"
                 >
                   Solve Now →

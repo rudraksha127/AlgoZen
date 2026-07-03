@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from 'react'
-import Link from 'next/link'
+import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   CheckCircle2,
@@ -459,7 +459,7 @@ export default function DashboardPage() {
           </h2>
           {revisions && (
             <Link
-              href="/revisions"
+              to="/revisions"
               className="text-xs font-medium text-indigo-400 hover:text-indigo-300 transition-colors"
             >
               View all →
@@ -562,7 +562,7 @@ export default function DashboardPage() {
                 <p className="text-slate-500 text-sm">No problems attempted yet.</p>
                 <MagneticButton
                   as={Link}
-                  href="/problems"
+                  to="/problems"
                   innerClassName="text-indigo-400 hover:text-indigo-300 text-sm font-medium transition-colors"
                 >
                   Start your journey →
@@ -588,7 +588,7 @@ export default function DashboardPage() {
                       </div>
                     </div>
                     <Link
-                      href={`/problems/${problem.slug}/solve`}
+                      to={`/problems/${problem.slug}/solve`}
                       className="flex-shrink-0 text-xs font-semibold px-3 py-1.5 rounded-lg bg-primary-600 hover:bg-primary-500 text-white transition-colors"
                     >
                       Continue
@@ -762,7 +762,7 @@ export default function DashboardPage() {
 
           <MagneticButton
             as={Link}
-            href="/contests"
+            to="/contests"
             innerClassName="mt-4 block text-center text-xs font-semibold text-indigo-400 hover:text-indigo-300 border border-indigo-700/30 rounded-lg py-2 transition-colors"
           >
             View Full Leaderboard
