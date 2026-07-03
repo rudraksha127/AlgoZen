@@ -12,6 +12,9 @@ import {
   ChevronRight,
   Code,
   RefreshCw,
+  BookX,
+  Timer,
+  Swords,
 } from 'lucide-react'
 import clsx from 'clsx'
 import useUserStore from '@/stores/useUserStore'
@@ -50,6 +53,15 @@ export default function DashboardPage() {
   const [revisionsLoading, setRevisionsLoading] = useState(true)
   const [insights, setInsights] = useState(null)
   const [insightsLoading, setInsightsLoading] = useState(true)
+  const [analyticsOverview, setAnalyticsOverview] = useState(null)
+
+  // Fetch Analytics Overview for widgets
+  useEffect(() => {
+    if (!user) return
+    api.get('/analytics/overview')
+      .then(res => setAnalyticsOverview(res.data))
+      .catch(() => setAnalyticsOverview(null))
+  }, [user])
 
   // Streak reminder notification
   const { notify } = useNotificationStore()
@@ -349,6 +361,63 @@ export default function DashboardPage() {
             </div>
           </motion.div>
         ))}
+      </motion.div>
+
+      {/* ── StudySprint Widgets Row ─────────────────────── */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        animate="show"
+        className="grid grid-cols-1 md:grid-cols-3 gap-4"
+      >
+        <Link to="/mistakes" className="block group">
+          <motion.div variants={cardVariants} className="glass-card p-4 h-full border border-dark-600 group-hover:border-red-500/50 transition-colors">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-lg bg-red-900/20 text-red-400">
+                <BookX className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-white group-hover:text-red-400 transition-colors">Mistake Vault</h3>
+                <p className="text-xs text-slate-400">
+                  {analyticsOverview?.mistakes?.pending > 0
+                    ? `${analyticsOverview.mistakes.pending} weak spots to review`
+                    : 'No pending mistakes!'}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </Link>
+        <Link to="/boss-battle" className="block group">
+          <motion.div variants={cardVariants} className="glass-card p-4 h-full border border-dark-600 group-hover:border-accent-500/50 transition-colors">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 rounded-lg bg-accent-900/20 text-accent-400">
+                <Swords className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="font-semibold text-white group-hover:text-accent-400 transition-colors">Boss Battle</h3>
+                <p className="text-xs text-slate-400">
+                  {analyticsOverview?.bossBattles?.wins ?? 0} wins / {analyticsOverview?.bossBattles?.total ?? 0} battles
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        </Link>
+        <Link to="/focus" className="block group">
+          <motion.div variants={cardVariants} className="glass-card p-4 h-full border border-dark-600 group-hover:border-green-500/50 transition-colors">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="p-2.5 rounded-lg bg-green-900/20 text-green-400">
+                  <Timer className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-white group-hover:text-green-400 transition-colors">Focus Room</h3>
+                  <p className="text-xs text-slate-400">Deep work timer</p>
+                </div>
+              </div>
+              <ChevronRight className="w-4 h-4 text-slate-500 group-hover:text-green-400 transition-colors" />
+            </div>
+          </motion.div>
+        </Link>
       </motion.div>
 
       {/* ── Charts Row ───────────────────────────────────── */}

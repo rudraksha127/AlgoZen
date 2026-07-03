@@ -26,6 +26,7 @@ import {
   BookX,
   Mic,
   Timer,
+  BarChart3,
 } from 'lucide-react'
 import useUserStore from '@/stores/useUserStore'
 import { setAuthInterceptor, setDevAuthInterceptor } from '@/lib/api'
@@ -49,6 +50,7 @@ const NAV_LINKS = [
   { to: '/mistakes',  label: 'Mistake Vault', icon: BookX },
   { to: '/interview', label: 'Interview Prep', icon: Mic },
   { to: '/focus',     label: 'Focus Room', icon: Timer },
+  { to: '/analytics', label: 'Analytics', icon: BarChart3 },
   { to: '/community', label: 'Community', icon: Users },
   { to: '/community/activity', label: 'Activity', icon: Activity },
   { to: '/ai-chat',   label: 'AI Mentor', icon: Brain },
@@ -217,10 +219,10 @@ export default function AppLayout({ children }) {
       // Production mode: use Clerk
       setAuthReady(true)
     }
-  }, [router])
+  }, [navigate])
 
   // Socket URL
-  const WS_URL = process.env.NEXT_PUBLIC_SOCKET_URL || (process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000').replace('/api', '')
+  const WS_URL = import.meta.env.VITE_SOCKET_URL || (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace('/api', '')
 
   // Setup socket for real-time notifications
   useEffect(() => {
@@ -315,12 +317,12 @@ export default function AppLayout({ children }) {
         e.preventDefault()
         const mod = e.metaKey ? '⌘' : 'Ctrl'
         showToast(`Opening settings (${mod},)`)
-        router.push('/settings')
+        navigate('/settings')
       }
     }
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [router])
+  }, [navigate, setNotificationCenterOpen])
 
   // Setup Clerk interceptor if available
   if (!isDevMode) {

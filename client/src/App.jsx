@@ -34,6 +34,7 @@ import BossBattlePage from './pages/BossBattlePage'
 import MistakeVaultPage from './pages/MistakeVaultPage'
 import InterviewPrepPage from './pages/InterviewPrepPage'
 import FocusRoomPage from './pages/FocusRoomPage'
+import AnalyticsPage from './pages/AnalyticsPage'
 
 function ReducedMotionSync() {
   const reducedMotion = useSettingsStore((s) => s.reducedMotion)
@@ -93,6 +94,7 @@ export default function App() {
           <Route path="/mistakes" element={<MistakeVaultPage />} />
           <Route path="/interview" element={<InterviewPrepPage />} />
           <Route path="/focus" element={<FocusRoomPage />} />
+          <Route path="/analytics" element={<AnalyticsPage />} />
           
           <Route path="/contests" element={<ContestsPage />} />
           <Route path="/contests/:contestId" element={<ContestLivePage />} />
